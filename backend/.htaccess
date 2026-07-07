@@ -1,0 +1,14 @@
+RewriteEngine On
+
+# Route API requests
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+RewriteRule ^api/categories/?$ api/categories/index.php [L,QSA]
+RewriteRule ^api/categories/([a-z0-9-]+)/?$ api/categories/show.php?slug=$1 [L,QSA]
+RewriteRule ^api/posts/?$ api/posts/index.php [L,QSA]
+RewriteRule ^api/posts/([a-z0-9-]+)/?$ api/posts/show.php?slug=$1 [L,QSA]
+RewriteRule ^api/products/?$ api/products/index.php [L,QSA]
+RewriteRule ^api/faqs/?$ api/faqs/index.php [L,QSA]
+RewriteRule ^api/newsletter/subscribe/?$ api/newsletter/subscribe.php [L,QSA]
+RewriteRule ^api/contact/?$ api/contact/submit.php [L,QSA]
